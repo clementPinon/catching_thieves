@@ -682,6 +682,7 @@ class Game {
         document.getElementById('hud-secondary').classList.remove('hidden');
         document.getElementById('gameCanvas').classList.remove('hidden');
         document.getElementById('controls-info').classList.remove('hidden');
+        document.getElementById('menu-btn').classList.remove('hidden');
 
         // Show touch controls on mobile devices
         if (this.isMobileDevice()) {
@@ -783,22 +784,37 @@ class Game {
         // Touch controls for mobile
         const setupTouchButton = (buttonId, key) => {
             const button = document.getElementById(buttonId);
+
+            // Use touchstart/touchend without preventDefault to allow native touch behavior
             button.addEventListener('touchstart', (e) => {
-                e.preventDefault();
+                e.stopPropagation();
                 this.keys[key] = true;
-            });
+            }, { passive: false });
+
             button.addEventListener('touchend', (e) => {
-                e.preventDefault();
+                e.stopPropagation();
                 this.keys[key] = false;
+            }, { passive: false });
+
+            // Prevent touch from triggering click as well
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
             });
-            // Also support mouse for testing
+
+            // Also support mouse for desktop testing
             button.addEventListener('mousedown', (e) => {
                 e.preventDefault();
                 this.keys[key] = true;
             });
+
             button.addEventListener('mouseup', (e) => {
                 e.preventDefault();
                 this.keys[key] = false;
+            });
+
+            // Prevent context menu on long press
+            button.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
             });
         };
 
@@ -859,6 +875,11 @@ class Game {
         });
 
         document.getElementById('final-restart-btn').addEventListener('click', () => {
+            location.reload();
+        });
+
+        // Menu button to reload/restart game
+        document.getElementById('menu-btn').addEventListener('click', () => {
             location.reload();
         });
 
