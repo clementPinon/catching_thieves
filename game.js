@@ -139,7 +139,7 @@ const SPRITES = {
                 console.error(`❌ Error loading tile ${tileNum}`);
             };
 
-            img.src = `assets/Tiles/tile_${paddedNum}.png`;
+            img.src = `assets/tiles/tile_${paddedNum}.png`;
             this.images[tileNum] = img;
         });
     },
