@@ -111,6 +111,8 @@ h1 {
     image-rendering: crisp-edges;
     position: relative;
     z-index: 1;
+    max-width: 100%;
+    height: auto;
 }
 
 #gameCanvas.hidden,
@@ -287,4 +289,129 @@ button:active {
     font-weight: bold;
     margin: 20px 0;
     animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   MOBILE TOUCH CONTROLS
+   ======================================== */
+#touch-controls {
+    display: none;
+    margin-top: 15px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.touch-dpad {
+    display: grid;
+    grid-template-columns: 60px 60px 60px;
+    grid-template-rows: 60px 60px 60px;
+    gap: 4px;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.touch-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    border: 2px solid #2980b9;
+    background: #3498db;
+    color: white;
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.touch-btn:active, .touch-btn.pressed {
+    background: #2471a3;
+    transform: scale(0.93);
+}
+
+.touch-btn-placeholder {
+    width: 60px;
+    height: 60px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+   ======================================== */
+@media (max-width: 700px) {
+    body {
+        padding: 8px;
+        align-items: flex-start;
+    }
+
+    #game-container {
+        padding: 12px;
+        border-radius: 12px;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 1.3em;
+        margin-bottom: 10px;
+    }
+
+    #hud, #hud-secondary {
+        padding: 8px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .hud-item {
+        font-size: 0.85em;
+    }
+
+    #score { font-size: 1.1em; }
+    #timer { font-size: 1em; }
+    #coins-collected, #thieves-caught { font-size: 1em; }
+
+    .screen {
+        padding: 25px 20px;
+        min-width: auto;
+        max-width: 90vw;
+        width: 90vw;
+    }
+
+    #difficulty-screen {
+        padding: 20px;
+    }
+
+    /* Show touch controls on mobile */
+    #touch-controls {
+        display: block;
+    }
+
+    /* Hide keyboard controls info on mobile */
+    #controls-info-keyboard {
+        display: none !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .touch-dpad {
+        grid-template-columns: 52px 52px 52px;
+        grid-template-rows: 52px 52px 52px;
+    }
+
+    .touch-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 1.3em;
+    }
+
+    .touch-btn-placeholder {
+        width: 52px;
+        height: 52px;
+    }
+
+    .hud-item {
+        font-size: 0.78em;
+    }
 }

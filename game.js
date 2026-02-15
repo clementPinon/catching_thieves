@@ -683,6 +683,11 @@ class Game {
         document.getElementById('gameCanvas').classList.remove('hidden');
         document.getElementById('controls-info').classList.remove('hidden');
 
+        // Show touch controls on touch devices
+        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+            document.getElementById('touch-controls').classList.remove('hidden');
+        }
+
         // Redefine canvas dimensions (important after displaying it)
         this.canvas.width = CONFIG.gridWidth * CONFIG.tileSize;
         this.canvas.height = CONFIG.gridHeight * CONFIG.tileSize;
@@ -754,6 +759,12 @@ class Game {
             this.keys[e.key] = false;
         });
 
+        // Touch D-pad buttons
+        this.setupTouchControls();
+
+        // Swipe gestures on canvas
+        this.setupSwipeControls();
+
         document.getElementById('restart-btn').addEventListener('click', () => {
             this.currentLevel = this.startingLevel;
             this.totalScore = 0;
@@ -775,6 +786,82 @@ class Game {
         document.getElementById('final-restart-btn').addEventListener('click', () => {
             location.reload();
         });
+    }
+
+    setupTouchControls() {
+        const dirMap = {
+            up: 'ArrowUp',
+            down: 'ArrowDown',
+            left: 'ArrowLeft',
+            right: 'ArrowRight',
+        };
+
+        document.querySelectorAll('.touch-btn').forEach(btn => {
+            const dir = btn.dataset.dir;
+            const key = dirMap[dir];
+
+            const press = (e) => {
+                e.preventDefault();
+                this.keys[key] = true;
+                btn.classList.add('pressed');
+            };
+            const release = (e) => {
+                e.preventDefault();
+                this.keys[key] = false;
+                btn.classList.remove('pressed');
+            };
+
+            btn.addEventListener('touchstart', press, { passive: false });
+            btn.addEventListener('touchend', release, { passive: false });
+            btn.addEventListener('touchcancel', release, { passive: false });
+            // Mouse fallback for testing
+            btn.addEventListener('mousedown', press);
+            btn.addEventListener('mouseup', release);
+            btn.addEventListener('mouseleave', release);
+        });
+    }
+
+    setupSwipeControls() {
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        this.canvas.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            e.preventDefault();
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchend', (e) => {
+            const touch = e.changedTouches[0];
+            const dx = touch.clientX - touchStartX;
+            const dy = touch.clientY - touchStartY;
+            const minSwipe = 20;
+
+            if (Math.abs(dx) < minSwipe && Math.abs(dy) < minSwipe) return;
+
+            // Determine swipe direction
+            if (Math.abs(dx) > Math.abs(dy)) {
+                // Horizontal swipe
+                this.keys[dx > 0 ? 'ArrowRight' : 'ArrowLeft'] = true;
+                setTimeout(() => {
+                    this.keys['ArrowRight'] = false;
+                    this.keys['ArrowLeft'] = false;
+                }, 200);
+            } else {
+                // Vertical swipe
+                this.keys[dy > 0 ? 'ArrowDown' : 'ArrowUp'] = true;
+                setTimeout(() => {
+                    this.keys['ArrowDown'] = false;
+                    this.keys['ArrowUp'] = false;
+                }, 200);
+            }
+            e.preventDefault();
+        }, { passive: false });
     }
 
     hideAllScreens() {
