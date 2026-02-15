@@ -1,144 +1,139 @@
-# 🚔 Police vs Voleurs - Jeu Pacman 🏃
+# 🚔 Police vs Thieves - Pacman Game 🏃
 
-Un jeu 2D inspiré de Pacman où vous incarnez un **policier** qui doit récupérer tout l'argent volé et attraper tous les voleurs dans un labyrinthe urbain !
+A 2D game inspired by Pacman where you play as a **police officer** who must recover all stolen money and catch all thieves in an urban maze!
 
-## 🎮 Comment Jouer
+## 🎮 How to Play
 
-### Lancer le jeu
-1. **Double-cliquez** sur le fichier `index.html`
-2. Le jeu s'ouvrira dans votre navigateur web
-3. C'est parti !
+### Launch the Game
+1. **Double-click** the `index.html` file
+2. The game will open in your web browser
+3. Let's go!
 
-### Contrôles
-- **⬆️ Flèche Haut** : Déplacer la police vers le haut
-- **⬇️ Flèche Bas** : Déplacer la police vers le bas
-- **⬅️ Flèche Gauche** : Déplacer la police vers la gauche
-- **➡️ Flèche Droite** : Déplacer la police vers la droite
+### Controls
+- **⬆️ Up Arrow** : Move the police upward
+- **⬇️ Down Arrow** : Move the police downward
+- **⬅️ Left Arrow** : Move the police to the left
+- **➡️ Right Arrow** : Move the police to the right
 
-### Objectif
-Vous gagnez quand vous avez :
-1. ✅ **Collecté tout l'argent** (pièces dorées)
-2. ✅ **Attrapé tous les voleurs** (personnages noirs)
+### Objective
+You win when you have:
+1. ✅ **Collected all money** (golden coins)
+2. ✅ **Caught all thieves** (black characters)
 
-### Règles
-- 🟦 **Carré bleu** = Vous (la police)
-- ⬛ **Carrés noirs** = Voleurs (4 voleurs dans le niveau)
-- 🟡 **Cercles dorés** = Argent à récupérer (30 pièces)
-- 🟥 **Cases rouges** = Bâtiments (murs - vous ne pouvez pas passer à travers)
-- ⬜ **Cases grises** = Routes (vous pouvez marcher dessus)
+### Rules
+- 🟦 **Blue square** = You (the police)
+- ⬛ **Black squares** = Thieves (varies by level)
+- 🟡 **Golden circles** = Money to collect
+- 🟥 **Red tiles** = Buildings (walls - you can't pass through)
+- ⬜ **Gray tiles** = Roads (you can walk on them)
 
-- Les **voleurs se déplacent aléatoirement** dans le labyrinthe
-- Touchez un voleur pour l'**attraper** (il disparaît)
-- Passez sur une pièce pour la **collecter** (elle disparaît)
-- **Pas de game over** dans cette version - prenez votre temps !
+- **Thieves move randomly** in the maze
+- Touch a thief to **catch** them (they disappear)
+- Walk over a coin to **collect** it (it disappears)
+- **No game over** in this version - take your time!
 
-## 🏗️ Structure du Projet
+## 🏗️ Project Structure
 
 ```
 police-pacman/
-├── index.html          # Page web principale
-├── style.css           # Styles et mise en page
-├── game.js             # Logique du jeu (classes, collisions, rendu)
-├── README.md           # Ce fichier
+├── index.html          # Main web page
+├── style.css           # Styles and layout
+├── game.js             # Game logic (classes, collisions, rendering)
+├── README.md           # This file
 └── assets/
-    ├── tiles/          # Tuiles du pack Kenney (pour futures versions)
-    ├── sprites/        # Sprites personnages (pour futures versions)
-    └── objects/        # Objets du jeu (pour futures versions)
+    ├── tiles/          # Kenney pack tiles
+    ├── sprites/        # Character sprites (for future versions)
+    └── objects/        # Game objects (for future versions)
 ```
 
-## 🎯 Milestone 1 - Version Actuelle
+## 🎯 Current Features
 
-**Fonctionnalités implémentées** :
-- ✅ Labyrinthe urbain généré procéduralement
-- ✅ Personnage jouable (police) avec contrôles clavier
-- ✅ 4 voleurs avec IA basique (mouvement aléatoire)
-- ✅ 30 pièces d'argent à collecter
-- ✅ Système de collision (murs, voleurs, pièces)
-- ✅ HUD affichant la progression
-- ✅ Écran de victoire
-- ✅ Design responsive et moderne
+**Implemented features**:
+- ✅ Procedurally generated urban maze
+- ✅ Playable character (police) with keyboard controls
+- ✅ Multiple thieves with basic AI (fleeing behavior)
+- ✅ Coins to collect
+- ✅ Collision system (walls, thieves, coins)
+- ✅ HUD displaying progression
+- ✅ Victory screen
+- ✅ Responsive and modern design
+- ✅ 5 progressive levels with increasing difficulty
+- ✅ Power-ups system (Siren, Speed, Radar)
+- ✅ Timer and scoring system
+- ✅ Three difficulty levels (Easy, Medium, Hard)
 
-## 🚀 Prochaines Versions (Milestones 2 & 3)
+## 🚀 Future Versions
 
-### Milestone 2 - Gameplay Avancé
-- 🎯 IA des voleurs qui **fuient** la police
-- ⚡ Power-ups (Sirène, Vitesse, Radar)
-- ❤️ Système de vies et Game Over
-- ⏱️ Timer et système de score
-- 🎚️ Niveaux de difficulté (Facile, Moyen, Difficile)
+### Upcoming Features
+- 🎬 Character animations
+- 🔊 Sound effects and music
+- 🎨 Enhanced Kenney sprites (real urban characters)
+- 📱 Main menu and navigation
+- 🏆 Leaderboard system
+- 🌐 Mobile responsive with touch controls
 
-### Milestone 3 - Jeu Complet
-- 🎬 Animations des personnages
-- 🔊 Effets sonores et musique
-- 🎨 Sprites Kenney (vrais personnages urbains)
-- 📱 Menu principal et navigation
-- 🏆 Système de leaderboard
-- 🌐 Responsive mobile avec contrôles tactiles
-- 📊 5 niveaux progressifs
+## 🛠️ Technologies Used
 
-## 🛠️ Technologies Utilisées
+- **HTML5** : Page structure
+- **CSS3** : Design and animations
+- **JavaScript (ES6)** : Game logic
+- **Canvas API** : 2D game rendering
 
-- **HTML5** : Structure de la page
-- **CSS3** : Design et animations
-- **JavaScript (ES6)** : Logique du jeu
-- **Canvas API** : Rendu 2D du jeu
+## 📖 How It Works (Learning Resource)
 
-## 📖 Comment Ça Marche ? (Pour Apprendre)
+### Game Loop
+The game uses a **game loop** (`gameLoop`) running ~60 times per second:
+1. **Update** : Calculate new positions, collisions, etc.
+2. **Render** : Draw the game on screen
+3. **Repeat** : Start again for the next frame
 
-### Boucle de Jeu
-Le jeu utilise une **boucle de jeu** (`gameLoop`) qui tourne ~60 fois par seconde :
-1. **Update** : Calculer nouvelles positions, collisions, etc.
-2. **Render** : Dessiner le jeu à l'écran
-3. **Repeat** : Recommencer pour la frame suivante
+It's like a **flip book** - we draw 60 images per second to create the illusion of movement!
 
-C'est comme un **flip book** (folioscope) - on dessine 60 images par seconde pour créer l'illusion du mouvement !
+### Code Architecture
+The code is organized in **classes** (like construction blueprints):
+- `GameMap` : Manages the maze
+- `Player` : The police character
+- `Thief` : The thieves
+- `Coin` : The coins
+- `Game` : The conductor that coordinates everything
 
-### Architecture du Code
-Le code est organisé en **classes** (comme des plans de construction) :
-- `GameMap` : Gère le labyrinthe
-- `Player` : Le personnage policier
-- `Thief` : Les voleurs
-- `Coin` : Les pièces
-- `Game` : Le chef d'orchestre qui coordonne tout
+### HTML5 Canvas
+The `<canvas>` is like a **digital painting canvas** where we can draw:
+- `fillRect()` : Draw a rectangle
+- `arc()` : Draw a circle
+- `fillStyle` : Choose the color
+- `strokeRect()` : Draw an outline
 
-### Canvas HTML5
-Le `<canvas>` est comme une **toile de peinture numérique** où on peut dessiner :
-- `fillRect()` : Dessiner un rectangle
-- `arc()` : Dessiner un cercle
-- `fillStyle` : Choisir la couleur
-- `strokeRect()` : Dessiner un contour
+## 🎓 Concepts Learned
 
-## 🎓 Concepts Appris
+By playing with this code, you'll discover:
+- 🎮 **Game development** : Game loop, collisions, basic AI
+- 🖼️ **Canvas API** : 2D rendering, geometric drawings
+- 🏗️ **Object-oriented programming** : Classes, methods, properties
+- ⌨️ **Input management** : Keyboard events
+- 🎨 **UI/UX** : User interface, HUD, game screens
 
-En jouant avec ce code, vous découvrirez :
-- 🎮 **Game development** : Boucle de jeu, collisions, IA basique
-- 🖼️ **Canvas API** : Rendu 2D, dessins géométriques
-- 🏗️ **Programmation orientée objet** : Classes, méthodes, propriétés
-- ⌨️ **Gestion des inputs** : Événements clavier
-- 🎨 **UI/UX** : Interface utilisateur, HUD, écrans de jeu
+## 📝 License
 
-## 📝 Licence
+Graphic assets: [Kenney RPG Urban Pack](https://kenney.nl/) - CC0 (public domain)
+Code: Free to use for learning and personal projects
 
-Assets graphiques : [Kenney RPG Urban Pack](https://kenney.nl/) - CC0 (domaine public)
-Code : Libre d'utilisation pour apprentissage et projets personnels
+## 🐛 Known Issues
 
-## 🐛 Problèmes Connus
+None at the moment! If the game doesn't launch:
+1. Make sure you're opening `index.html` (not another file)
+2. Try a modern browser (Chrome, Firefox, Edge)
+3. Open the developer console (F12) to see errors
 
-Aucun pour l'instant ! Si le jeu ne se lance pas :
-1. Vérifiez que vous ouvrez bien `index.html` (pas un autre fichier)
-2. Essayez un navigateur moderne (Chrome, Firefox, Edge)
-3. Ouvrez la console développeur (F12) pour voir les erreurs
+## 🎉 Possible Improvements
 
-## 🎉 Améliorations Possibles
-
-Idées pour personnaliser le jeu :
-- 🎨 Changer les couleurs des personnages
-- 🗺️ Créer d'autres formes de labyrinthes
-- 🎯 Ajouter plus de voleurs ou de pièces
-- ⚡ Modifier la vitesse de déplacement
-- 🏙️ Utiliser les vraies tuiles Kenney pour un look professionnel
+Ideas to customize the game:
+- 🎨 Change character colors
+- 🗺️ Create different maze shapes
+- 🎯 Add more thieves or coins
+- ⚡ Modify movement speed
+- 🏙️ Use real Kenney tiles for a professional look
 
 ---
 
-**Bon jeu ! 🚓💨**
-# catching_thieves
+**Enjoy the game! 🚓💨**
