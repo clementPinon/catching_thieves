@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenney Tile Viewer - Choisir les tuiles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #3498db;
+        }
+        .instructions {
+            background: #34495e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .instructions h2 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        .instructions code {
+            background: #2c3e50;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #f39c12;
+        }
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .tile-card {
+            background: #34495e;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .tile-card:hover {
+            background: #3d566e;
+            transform: scale(1.05);
+            border-color: #3498db;
+        }
+        .tile-card.selected {
+            background: #27ae60;
+            border-color: #2ecc71;
+        }
+        .tile-card img {
+            width: 48px;
+            height: 48px;
+            image-rendering: pixelated;
+            display: block;
+            margin: 0 auto 8px;
+        }
+        .tile-number {
+            font-size: 14px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        #selected-tiles {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #27ae60;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        #selected-tiles h3 {
+            margin-top: 0;
+            color: white;
+        }
+        #selected-tiles div {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 20px;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Kenney Tile Viewer - Choisir vos tuiles</h1>
+
+    <div class="instructions">
+        <h2>📋 Instructions :</h2>
+        <ol>
+            <li><strong>Cliquez sur une tuile</strong> pour la marquer comme sélectionnée</li>
+            <li>Regardez le <strong>numéro en bleu</strong> sous chaque image</li>
+            <li>Notez les numéros des tuiles que vous voulez utiliser :
+                <ul>
+                    <li><code>ROAD</code> : Route grise avec marquages blancs</li>
+                    <li><code>WALL</code> : Bâtiment rouge/orange</li>
+                    <li><code>POLICE</code> : Personnage bleu (police)</li>
+                    <li><code>THIEF</code> : Personnage orange/marron (voleur)</li>
+                    <li><code>COIN</code> : Pièce dorée / objet jaune</li>
+                    <li><code>POWERUP_*</code> : Objets colorés distincts (rouge, orange, bleu)</li>
+                </ul>
+            </li>
+            <li>Donnez-moi les numéros et je mettrai à jour le jeu ! 🚀</li>
+        </ol>
+    </div>
+
+    <div class="loading" id="loading">⏳ Chargement des 486 tuiles Kenney...</div>
+
+    <div class="tile-grid" id="tile-grid"></div>
+
+    <div id="selected-tiles" style="display: none;">
+        <h3>✓ Tuiles sélectionnées</h3>
+        <div id="selected-list"></div>
+    </div>
+
+    <script>
+        const selectedTiles = new Set();
+        const tileGrid = document.getElementById('tile-grid');
+        const loadingDiv = document.getElementById('loading');
+        const selectedPanel = document.getElementById('selected-tiles');
+        const selectedList = document.getElementById('selected-list');
+
+        // Charger toutes les tuiles (0-485)
+        const totalTiles = 486;
+        let loadedCount = 0;
+
+        for (let i = 0; i < totalTiles; i++) {
+            const tileCard = document.createElement('div');
+            tileCard.className = 'tile-card';
+            tileCard.dataset.tileNum = i;
+
+            const img = new Image();
+            const paddedNum = String(i).padStart(4, '0');
+            img.src = `assets/Tiles/tile_${paddedNum}.png`;
+
+            img.onload = () => {
+                loadedCount++;
+                if (loadedCount === totalTiles) {
+                    loadingDiv.style.display = 'none';
+                }
+            };
+
+            img.onerror = () => {
+                loadedCount++;
+                img.style.opacity = '0.3';
+                if (loadedCount === totalTiles) {
+                    loadingDiv.style.display = 'none';
+                }
+            };
+
+            const number = document.createElement('div');
+            number.className = 'tile-number';
+            number.textContent = i;
+
+            tileCard.appendChild(img);
+            tileCard.appendChild(number);
+
+            tileCard.addEventListener('click', () => {
+                if (selectedTiles.has(i)) {
+                    selectedTiles.delete(i);
+                    tileCard.classList.remove('selected');
+                } else {
+                    selectedTiles.add(i);
+                    tileCard.classList.add('selected');
+                }
+                updateSelectedList();
+            });
+
+            tileGrid.appendChild(tileCard);
+        }
+
+        function updateSelectedList() {
+            if (selectedTiles.size === 0) {
+                selectedPanel.style.display = 'none';
+            } else {
+                selectedPanel.style.display = 'block';
+                const sorted = Array.from(selectedTiles).sort((a, b) => a - b);
+                selectedList.innerHTML = sorted.map(num => `Tuile <strong>${num}</strong>`).join('<br>');
+            }
+        }
+    </script>
+</body>
+</html>

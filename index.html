@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police vs Thieves - Pacman Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <h1>🚔 Police vs Thieves 🏃</h1>
+
+        <div id="difficulty-screen">
+            <h2>🚔 Choose Difficulty</h2>
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <p class="difficulty-desc">3 slow thieves • 4 minutes</p>
+            <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+            <p class="difficulty-desc">5 medium thieves • 3 minutes</p>
+            <button class="difficulty-btn selected" data-difficulty="hard">Hard</button>
+            <p class="difficulty-desc">7 fast thieves • 2 minutes</p>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div class="hud-item">
+                <span class="label">Score:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">Timer:</span>
+                <span id="timer">3:00</span>
+            </div>
+        </div>
+
+        <div id="hud-secondary" class="hidden">
+            <div class="hud-item">
+                <span class="label">Money:</span>
+                <span id="coins-collected">0</span> / <span id="coins-total">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">Thieves:</span>
+                <span id="thieves-caught">0</span> / <span id="thieves-total">0</span>
+            </div>
+            <div class="hud-item" id="powerup-status">
+                <span class="label">Power-up:</span>
+                <span id="powerup-active">None</span>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" class="hidden" width="640" height="480"></canvas>
+
+        <div id="level-transition-screen" class="screen hidden">
+            <h2>🎯 LEVEL <span id="next-level-number">2</span> 🎯</h2>
+            <p class="level-name"><span id="level-name">Downtown</span></p>
+            <p class="score-display">Current score: <span id="transition-score">0</span> points</p>
+            <div class="level-stats">
+                <p>🏃 Thieves: <span id="transition-thieves">4</span></p>
+                <p>💰 Coins: <span id="transition-coins">30</span></p>
+                <p>⏱️ Time: <span id="transition-time">3:30</span></p>
+            </div>
+            <button id="continue-btn">Continue</button>
+        </div>
+
+        <div id="victory-screen" class="screen hidden">
+            <h2>🎉 VICTORY! 🎉</h2>
+            <p>You recovered all the money and caught all the thieves!</p>
+            <p class="score-display">Final score: <span id="final-score">0</span> points</p>
+            <button id="restart-btn">Play Again</button>
+        </div>
+
+        <div id="final-victory-screen" class="screen hidden">
+            <h2>👑 TOTAL VICTORY! 👑</h2>
+            <p>You completed all levels!</p>
+            <p class="score-display">Total score: <span id="total-final-score">0</span> points</p>
+            <p class="achievement">🏆 You are a true hero! 🏆</p>
+            <button id="final-restart-btn">Restart</button>
+        </div>
+
+        <div id="gameover-screen" class="screen hidden">
+            <h2>💀 GAME OVER 💀</h2>
+            <p id="gameover-reason">The thieves got you!</p>
+            <p class="score-display">Score: <span id="gameover-score">0</span> points</p>
+            <button id="retry-btn">Retry</button>
+        </div>
+
+        <div id="controls-info" class="hidden">
+            <p><strong>Controls:</strong> Use arrow keys ⬆️ ⬇️ ⬅️ ➡️ to move the police</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

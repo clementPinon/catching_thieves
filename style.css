@@ -1,0 +1,290 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#game-container {
+    position: relative;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 700px;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+#hud {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+#hud-secondary {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #e8f4f8;
+    border-radius: 10px;
+    font-size: 0.9em;
+}
+
+.hud-item {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.label {
+    color: #7f8c8d;
+    margin-right: 5px;
+}
+
+#coins-collected,
+#thieves-caught {
+    color: #27ae60;
+    font-size: 1.3em;
+}
+
+#score {
+    color: #3498db;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+#lives {
+    font-size: 1.3em;
+}
+
+#timer {
+    color: #e74c3c;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+#powerup-active {
+    color: #9b59b6;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+#powerup-active.active {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+#coins-total,
+#thieves-total {
+    color: #95a5a6;
+}
+
+#gameCanvas {
+    border: 3px solid #34495e;
+    border-radius: 10px;
+    background: #2c3e50;
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    position: relative;
+    z-index: 1;
+}
+
+#gameCanvas.hidden,
+#hud.hidden,
+#hud-secondary.hidden,
+#controls-info.hidden {
+    display: none;
+}
+
+#controls-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e8f4f8;
+    border-radius: 10px;
+    color: #2c3e50;
+}
+
+#controls-info p {
+    margin: 0;
+    font-size: 0.95em;
+}
+
+#difficulty-screen {
+    background: #f8f9fa;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 3px solid #3498db;
+}
+
+#difficulty-screen.hidden {
+    display: none;
+}
+
+.screen {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    text-align: center;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+#victory-screen h2 {
+    color: #27ae60;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#victory-screen p {
+    color: #2c3e50;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+#gameover-screen h2 {
+    color: #e74c3c;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#gameover-screen p {
+    color: #2c3e50;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.score-display {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #3498db;
+}
+
+#difficulty-screen h2 {
+    color: #2c3e50;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.difficulty-btn {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.difficulty-btn.selected {
+    background: #27ae60;
+}
+
+.difficulty-btn.selected:hover {
+    background: #229954;
+}
+
+.difficulty-desc {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin: 0 0 15px 0;
+}
+
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#level-transition-screen h2 {
+    color: #3498db;
+    font-size: 2.2em;
+    margin-bottom: 15px;
+}
+
+#level-transition-screen .level-name {
+    font-size: 1.3em;
+    color: #7f8c8d;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#level-transition-screen .level-stats {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+#level-transition-screen .level-stats p {
+    margin: 8px 0;
+    font-size: 1.1em;
+    color: #2c3e50;
+}
+
+#final-victory-screen h2 {
+    color: #f39c12;
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { color: #e74c3c; }
+    25% { color: #f39c12; }
+    50% { color: #27ae60; }
+    75% { color: #3498db; }
+    100% { color: #9b59b6; }
+}
+
+#final-victory-screen .achievement {
+    font-size: 1.4em;
+    color: #f39c12;
+    font-weight: bold;
+    margin: 20px 0;
+    animation: pulse 1.5s ease-in-out infinite;
+}
