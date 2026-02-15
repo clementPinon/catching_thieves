@@ -48,6 +48,16 @@
 
         <canvas id="gameCanvas" class="hidden" width="640" height="480"></canvas>
 
+        <!-- Touch controls for mobile -->
+        <div id="touch-controls" class="hidden">
+            <button class="control-btn" id="btn-up">⬆️</button>
+            <div class="control-row">
+                <button class="control-btn" id="btn-left">⬅️</button>
+                <button class="control-btn" id="btn-down">⬇️</button>
+                <button class="control-btn" id="btn-right">➡️</button>
+            </div>
+        </div>
+
         <div id="level-transition-screen" class="screen hidden">
             <h2>🎯 LEVEL <span id="next-level-number">2</span> 🎯</h2>
             <p class="level-name"><span id="level-name">Downtown</span></p>
@@ -83,7 +93,7 @@
         </div>
 
         <div id="controls-info" class="hidden">
-            <p><strong>Controls:</strong> Use arrow keys ⬆️ ⬇️ ⬅️ ➡️ to move the police</p>
+            <p><strong>Controls:</strong> Use arrow keys or touch buttons to move the police</p>
         </div>
     </div>
 

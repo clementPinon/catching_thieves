@@ -683,9 +683,20 @@ class Game {
         document.getElementById('gameCanvas').classList.remove('hidden');
         document.getElementById('controls-info').classList.remove('hidden');
 
-        // Redefine canvas dimensions (important after displaying it)
+        // Show touch controls on mobile devices
+        if (this.isMobileDevice()) {
+            document.getElementById('touch-controls').classList.remove('hidden');
+        }
+
+        // Make canvas responsive - adjust size based on screen width
+        const maxCanvasWidth = Math.min(window.innerWidth - 60, 640);
+        const scale = maxCanvasWidth / 640;
         this.canvas.width = CONFIG.gridWidth * CONFIG.tileSize;
         this.canvas.height = CONFIG.gridHeight * CONFIG.tileSize;
+
+        // Apply CSS scaling for responsive display
+        this.canvas.style.width = `${maxCanvasWidth}px`;
+        this.canvas.style.height = `${480 * scale}px`;
 
         // Load the level
         this.loadLevel(this.currentLevel);
@@ -745,6 +756,7 @@ class Game {
         if (this.inputSetup) return;
         this.inputSetup = true;
 
+        // Keyboard controls
         window.addEventListener('keydown', (e) => {
             this.keys[e.key] = true;
             e.preventDefault();
@@ -754,6 +766,66 @@ class Game {
             this.keys[e.key] = false;
         });
 
+        // Touch controls for mobile
+        const setupTouchButton = (buttonId, key) => {
+            const button = document.getElementById(buttonId);
+            button.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                this.keys[key] = true;
+            });
+            button.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                this.keys[key] = false;
+            });
+            // Also support mouse for testing
+            button.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                this.keys[key] = true;
+            });
+            button.addEventListener('mouseup', (e) => {
+                e.preventDefault();
+                this.keys[key] = false;
+            });
+        };
+
+        setupTouchButton('btn-up', 'ArrowUp');
+        setupTouchButton('btn-down', 'ArrowDown');
+        setupTouchButton('btn-left', 'ArrowLeft');
+        setupTouchButton('btn-right', 'ArrowRight');
+
+        // Swipe controls on canvas
+        let touchStartX = 0;
+        let touchStartY = 0;
+        this.canvas.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        this.canvas.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const dx = touchEndX - touchStartX;
+            const dy = touchEndY - touchStartY;
+            const minSwipeDistance = 30;
+
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > minSwipeDistance) {
+                // Horizontal swipe
+                if (dx > 0) {
+                    this.player.move(DIR.RIGHT, Date.now());
+                } else {
+                    this.player.move(DIR.LEFT, Date.now());
+                }
+            } else if (Math.abs(dy) > minSwipeDistance) {
+                // Vertical swipe
+                if (dy > 0) {
+                    this.player.move(DIR.DOWN, Date.now());
+                } else {
+                    this.player.move(DIR.UP, Date.now());
+                }
+            }
+        }, { passive: true });
+
+        // Game screen buttons
         document.getElementById('restart-btn').addEventListener('click', () => {
             this.currentLevel = this.startingLevel;
             this.totalScore = 0;
@@ -775,6 +847,12 @@ class Game {
         document.getElementById('final-restart-btn').addEventListener('click', () => {
             location.reload();
         });
+    }
+
+    // Detect if device is mobile/touch-enabled
+    isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+            || ('ontouchstart' in window);
     }
 
     hideAllScreens() {
