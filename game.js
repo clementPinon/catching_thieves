@@ -688,15 +688,8 @@ class Game {
             document.getElementById('touch-controls').classList.remove('hidden');
         }
 
-        // Make canvas responsive - adjust size based on screen width
-        const maxCanvasWidth = Math.min(window.innerWidth - 60, 640);
-        const scale = maxCanvasWidth / 640;
-        this.canvas.width = CONFIG.gridWidth * CONFIG.tileSize;
-        this.canvas.height = CONFIG.gridHeight * CONFIG.tileSize;
-
-        // Apply CSS scaling for responsive display
-        this.canvas.style.width = `${maxCanvasWidth}px`;
-        this.canvas.style.height = `${480 * scale}px`;
+        // Setup responsive canvas sizing
+        this.setupResponsiveCanvas();
 
         // Load the level
         this.loadLevel(this.currentLevel);
@@ -707,6 +700,27 @@ class Game {
         // Start game loop
         this.lastTime = 0;
         this.gameLoop(0);
+    }
+
+    setupResponsiveCanvas() {
+        // Calculate available space
+        const container = document.getElementById('game-container');
+        const containerWidth = container.clientWidth;
+
+        // Account for container padding (30px on desktop, 15px on mobile)
+        const padding = window.innerWidth <= 768 ? 30 : 60; // Total horizontal padding
+        const maxCanvasWidth = Math.min(containerWidth - padding, 640);
+
+        // Set actual canvas resolution (for drawing)
+        this.canvas.width = CONFIG.gridWidth * CONFIG.tileSize;
+        this.canvas.height = CONFIG.gridHeight * CONFIG.tileSize;
+
+        // Set display size (CSS scaling)
+        const scale = maxCanvasWidth / this.canvas.width;
+        this.canvas.style.width = `${maxCanvasWidth}px`;
+        this.canvas.style.height = `${this.canvas.height * scale}px`;
+
+        console.log(`📐 Canvas: ${this.canvas.width}x${this.canvas.height} → Display: ${maxCanvasWidth}x${this.canvas.height * scale}`);
     }
 
     loadLevel(levelNumber) {
@@ -846,6 +860,13 @@ class Game {
 
         document.getElementById('final-restart-btn').addEventListener('click', () => {
             location.reload();
+        });
+
+        // Handle window resize for responsive canvas
+        window.addEventListener('resize', () => {
+            if (this.gameStarted) {
+                this.setupResponsiveCanvas();
+            }
         });
     }
 
