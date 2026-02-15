@@ -227,6 +227,46 @@ class GameMap {
         return Math.abs(x1 - x2) + Math.abs(y1 - y2);
     }
 
+    // Check if a position is reachable from the starting position using flood fill
+    isReachable(targetX, targetY, startX, startY) {
+        // Quick check: if target is not walkable, it's not reachable
+        if (!this.isWalkable(targetX, targetY)) {
+            return false;
+        }
+
+        // BFS (Breadth-First Search) to check reachability
+        const visited = new Set();
+        const queue = [[startX, startY]];
+        visited.add(`${startX},${startY}`);
+
+        while (queue.length > 0) {
+            const [x, y] = queue.shift();
+
+            // Found the target!
+            if (x === targetX && y === targetY) {
+                return true;
+            }
+
+            // Check all 4 directions
+            const directions = [
+                [x, y - 1], // up
+                [x, y + 1], // down
+                [x - 1, y], // left
+                [x + 1, y]  // right
+            ];
+
+            for (const [nx, ny] of directions) {
+                const key = `${nx},${ny}`;
+                if (!visited.has(key) && this.isWalkable(nx, ny)) {
+                    visited.add(key);
+                    queue.push([nx, ny]);
+                }
+            }
+        }
+
+        return false;
+    }
+
     render(ctx) {
         for (let y = 0; y < this.height; y++) {
             for (let x = 0; x < this.width; x++) {
@@ -787,9 +827,9 @@ class Game {
                 x = Math.floor(Math.random() * (CONFIG.gridWidth - 2)) + 1;
                 y = Math.floor(Math.random() * (CONFIG.gridHeight - 2)) + 1;
                 attempts++;
-            } while (!this.map.isWalkable(x, y) && attempts < 100);
+            } while ((!this.map.isWalkable(x, y) || !this.map.isReachable(x, y, 1, 1)) && attempts < 100);
 
-            if (this.map.isWalkable(x, y)) {
+            if (this.map.isWalkable(x, y) && this.map.isReachable(x, y, 1, 1)) {
                 this.thieves.push(new Thief(x, y, this.map, speed));
             }
         }
@@ -802,9 +842,9 @@ class Game {
                 x = Math.floor(Math.random() * (CONFIG.gridWidth - 2)) + 1;
                 y = Math.floor(Math.random() * (CONFIG.gridHeight - 2)) + 1;
                 attempts++;
-            } while (!this.map.isWalkable(x, y) && attempts < 100);
+            } while ((!this.map.isWalkable(x, y) || !this.map.isReachable(x, y, 1, 1)) && attempts < 100);
 
-            if (this.map.isWalkable(x, y)) {
+            if (this.map.isWalkable(x, y) && this.map.isReachable(x, y, 1, 1)) {
                 this.coins.push(new Coin(x, y));
             }
         }
@@ -818,9 +858,9 @@ class Game {
                 x = Math.floor(Math.random() * (CONFIG.gridWidth - 2)) + 1;
                 y = Math.floor(Math.random() * (CONFIG.gridHeight - 2)) + 1;
                 attempts++;
-            } while (!this.map.isWalkable(x, y) && attempts < 100);
+            } while ((!this.map.isWalkable(x, y) || !this.map.isReachable(x, y, 1, 1)) && attempts < 100);
 
-            if (this.map.isWalkable(x, y)) {
+            if (this.map.isWalkable(x, y) && this.map.isReachable(x, y, 1, 1)) {
                 this.powerups.push(new PowerUp(x, y, types[i % types.length]));
             }
         }
